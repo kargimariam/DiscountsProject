@@ -1,0 +1,32 @@
+﻿@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-4">
+        <div class="card shadow border-0">
+            <div class="card-body p-4">
+                <h2 class="text-center mb-4 fw-bold">Sign In</h2>
+
+
+                <div asp-validation-summary="All" class="text-danger mb-3 small fw-bold"></div>
+
+                <form asp-action="Login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Email Address</label>
+                        <input name="email" type="email" class="form-control" required placeholder="name@example.com" />
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Password</label>
+                        <input name="password" type="password" class="form-control" required placeholder="••••••••" />
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold">Log In</button>
+                </form>
+
+                <div class="mt-4 text-center">
+                    <p class="small text-muted">Use your test credentials from the Admin panel.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

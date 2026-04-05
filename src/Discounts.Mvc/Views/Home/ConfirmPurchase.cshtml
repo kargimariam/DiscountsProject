@@ -1,0 +1,21 @@
+﻿@model int
+@{
+    ViewData["Title"] = "Confirm Your Deal";
+}
+
+<div class="row justify-content-center mt-5">
+    <div class="col-md-6 text-center">
+        <div class="card shadow border-0 p-4">
+            <h2 class="mb-4">Finish your Purchase!</h2>
+            <p class="text-muted">
+                You have <strong>@ViewBag.Duration minutes</strong> to confirm this deal before it expires and returns to stock.
+            </p>
+            <form asp-action="FinalizePurchase" method="post">
+                <input type="hidden" name="reservationId" value="@Model" />
+                <button type="submit" class="btn btn-success btn-lg px-5 shadow">💰 Pay & Get Coupon</button>
+            </form>
+
+            <a asp-action="Index" class="btn btn-link mt-3">Cancel</a>
+        </div>
+    </div>
+</div>

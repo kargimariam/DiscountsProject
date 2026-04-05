@@ -1,0 +1,43 @@
+﻿@model Discounts.Application.System.Commands.UpdateSettings.UpdateSettingsCommand
+
+
+@{
+    ViewData["Title"] = "Global Settings";
+}
+
+<h1 class="mb-4">⚙️ System Settings</h1>
+
+
+<div asp-validation-summary="All" class="text-danger mb-3 fw-bold"></div>
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success shadow-sm border-0 border-start border-4 border-success">
+        <i class="bi bi-check-circle-fill me-2"></i> @TempData["Success"]
+    </div>
+}
+
+<div class="row">
+    <div class="col-md-6">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white fw-bold">Configuration</div>
+            <div class="card-body p-4">
+                <form asp-action="Settings" method="post">
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Reservation Hold Time (Minutes)</label>
+                        <input asp-for="BookingDurationMinutes" type="number" class="form-control" />
+                        <div class="form-text">How long a user has to pay before the stock is returned.</div>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Merchant Edit Window (Hours)</label>
+                        <input asp-for="MerchantEditPeriodHours" type="number" class="form-control" />
+                        <div class="form-text">How long a merchant can edit an offer after creation.</div>
+                    </div>
+
+                    <button type="submit" class="btn btn-danger px-5 fw-bold">💾 Save All Settings</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

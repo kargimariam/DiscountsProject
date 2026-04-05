@@ -1,0 +1,49 @@
+﻿@model List<Discounts.Application.Offers.Dtos.MerchantSalesDto>
+@{
+    ViewData["Title"] = "Sales History";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>💰 Sales History</h1>
+    <a asp-action="Index" class="btn btn-outline-secondary btn-sm">← Back to Dashboard</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-light border text-center p-5">
+        <h4 class="text-muted">No sales yet.</h4>
+        <p>Keep promoting your offers to get your first customer!</p>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-dark">
+                    <tr>
+                        <th class="ps-4">Date</th>
+                        <th>Offer Title</th>
+                        <th>Customer ID</th>
+                        <th>Coupon Code</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-end pe-4">Revenue</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var sale in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 text-muted">@sale.Date.ToString("g")</td>
+                            <td class="fw-bold">@sale.OfferTitle</td>
+                            <td><small>@sale.CustomerEmail</small></td>
+                            <td><code class="h6 text-primary">@sale.CouponCode</code></td>
+                            <td class="text-center">@sale.Quantity</td>
+                            <td class="text-end pe-4 text-success fw-bold">+$@sale.TotalPaid</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

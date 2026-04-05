@@ -1,0 +1,111 @@
+﻿@model Discounts.Mvc.Models.MerchantDashboardViewModel
+
+@{
+    ViewData["Title"] = "Merchant Dashboard";
+}
+
+<h1 class="mb-4">📊 Business Overview</h1>
+
+<div class="row mb-5">
+    <div class="col-md-3">
+        <div class="card bg-primary text-white shadow-sm">
+            <div class="card-body text-center">
+                <h6>Active Offers</h6>
+                <h2 class="display-6">@Model.Stats.ActiveOffers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-warning text-dark shadow-sm">
+            <div class="card-body text-center">
+                <h6>Pending Approval</h6>
+                <h2 class="display-6">@Model.Stats.PendingOffers</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-success text-white shadow-sm">
+            <div class="card-body text-center">
+                <h6>Vouchers Sold</h6>
+                <h2 class="display-6">@Model.Stats.TotalVouchersSold</h2>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card bg-dark text-white shadow-sm">
+            <div class="card-body text-center">
+                <h6>Total Revenue</h6>
+                <h2 class="display-6">$@Model.Stats.TotalRevenue</h2>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="d-flex gap-2">
+    <a asp-action="Sales" class="btn btn-outline-primary">View Detailed Sales History</a>
+    <a asp-action="Create" class="btn btn-primary">+ Create New Offer</a>
+</div>
+<h3 class="mt-5 mb-3">📋 My Offers Management</h3>
+<div class="card shadow-sm border-0">
+    <table class="table table-hover align-middle mb-0">
+        <thead class="table-light">
+            <tr>
+                <th>Title</th>
+                <th>Price</th>
+                <th>Status</th>
+                <th>Stock</th>
+                <th>Editable Until</th>
+                <th class="text-end">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var offer in Model.Offers)
+            {
+                <tr>
+                    <td>@offer.Title</td>
+                    <td>$@offer.DiscountedPrice</td>
+                    <td>
+                        @if (offer.Status == "Pending")
+                        {
+                            <span class="badge bg-info">Waiting for Admin</span>
+                        }
+                        else if (offer.Status == "Approved")
+                        {
+
+                            <span class="badge bg-success">Live</span>
+                        }
+                        else if (offer.Status == "Rejected")
+                        {
+
+                            <span class="badge bg-danger">Rejected</span>
+                        }
+                        else
+                        {
+
+                            <span class="badge bg-secondary">Expired</span>
+                        }
+                    </td>
+                    <td>@offer.SoldQuantity / @offer.TotalQuantity</td>
+                    <td>
+                        @if (DateTime.UtcNow < offer.EditableUntil)
+                        {
+                            <span class="text-success small d-block">
+                                <i class="bi bi-clock-history"></i> Open until:
+                            </span>
+                            <strong class="small">@offer.EditableUntil.ToString("g")</strong>
+                        }
+                        else
+                        {
+                            <span class="badge bg-light text-danger border">
+                                🔒 Edit window closed
+                            </span>
+                        }
+                    </td>
+                    <td class="text-end">
+                        <a asp-action="Edit" asp-route-id="@offer.Id" class="btn btn-sm btn-outline-dark">Edit</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

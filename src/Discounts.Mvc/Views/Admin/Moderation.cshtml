@@ -1,0 +1,56 @@
+﻿@model List<Discounts.Domain.Entities.Offer>
+@{
+    ViewData["Title"] = "Moderation Queue";
+}
+
+<h1 class="mb-4 text-primary">⚖️ Moderation Queue</h1>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-success">No pending offers. All caught up!</div>
+}
+else
+{
+    @foreach (var offer in Model)
+    {
+        <div class="card mb-3 shadow-sm border-0">
+            <div class="card-body row align-items-center">
+                <div class="col-md-6">
+                    <h5 class="fw-bold mb-1">@offer.Title</h5>
+                    <p class="text-muted small mb-0">Merchant: @offer.MerchantId</p>
+                </div>
+                <div class="col-md-2 text-center">
+                    <span class="h5">$@offer.DiscountedPrice</span>
+                </div>
+                <div class="col-md-4 text-end">
+                    <form asp-action="Approve" asp-route-id="@offer.Id" method="post" style="display:inline;">
+                        <button class="btn btn-success btn-sm px-3">✅ Approve</button>
+                    </form>
+
+                    <button type="button" class="btn btn-danger btn-sm px-3" data-bs-toggle="modal" data-bs-target="#reject-@offer.Id">
+                        ❌ Reject
+                    </button>
+
+                    <!-- Reject Modal -->
+                    <div class="modal fade text-start" id="reject-@offer.Id" tabindex="-1">
+                        <div class="modal-dialog">
+                            <form asp-action="Reject" method="post">
+                                <input type="hidden" name="id" value="@offer.Id" />
+                                <div class="modal-content">
+                                    <div class="modal-header"><h5>Reject Offer</h5></div>
+                                    <div class="modal-body">
+                                        <label class="form-label">Reason for rejection:</label>
+                                        <textarea name="reason" class="form-control" required></textarea>
+                                    </div>
+                                    <div class="modal-footer">
+                                        <button type="submit" class="btn btn-danger">Confirm Reject</button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+}

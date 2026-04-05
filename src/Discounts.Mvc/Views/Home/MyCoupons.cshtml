@@ -1,0 +1,92 @@
+﻿@model List<Discounts.Application.Coupons.Dtos.MyCouponDto>
+
+@{
+    ViewData["Title"] = "My Coupons & Reservations";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>🎫 My Coupons & Activity</h1>
+    <a asp-action="Index" class="btn btn-outline-primary btn-sm">← Back to Deals</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="card text-center p-5 shadow-sm border-0">
+        <div class="card-body">
+            <h3 class="text-muted">No activity found</h3>
+            <p>You haven't reserved or purchased any deals yet.</p>
+            <a asp-action="Index" class="btn btn-primary mt-2">Start Browsing</a>
+        </div>
+    </div>
+}
+else
+{
+    <div class="card shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                    <tr>
+                        <th class="ps-4">Deal Name</th>
+                        <th class="text-center">Qty</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center">Coupon Code</th>
+                        <th>Deadline</th>
+                        <th class="text-end pe-4">Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="ps-4 fw-bold">@item.OfferTitle</td>
+                            <td class="text-center">@item.Quantity</td>
+                            <td class="text-center">
+                                @if (item.Status == "Active")
+                                {
+                                    <span class="badge bg-warning text-dark">Pending Payment</span>
+                                }
+                                else if (item.Status == "Completed")
+                                {
+                                    <span class="badge bg-success">Purchased</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-secondary">Expired</span>
+                                }
+                            </td>
+                            <td class="text-center">
+                                @if (item.Code != "-")
+                                {
+                                    <code class="fw-bold text-primary h6">@item.Code</code>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">No Code Yet</span>
+                                }
+                            </td>
+                            <td>
+                                <span class="small @(item.Status == "Active" ? "text-danger fw-bold" : "text-muted")">
+                                    @item.ExpiryDate.ToString("g")
+                                </span>
+                            </td>
+                            <td class="text-end pe-4">
+                                @if (item.Status == "Active")
+                                {
+                                    <form asp-action="FinalizePurchase" method="post" style="display:inline;">
+                                     
+                                        <input type="hidden" name="reservationId" value="@item.Id" />
+                                        <button type="submit" class="btn btn-success btn-sm px-3 shadow-sm">💰 Pay Now</button>
+                                    </form>
+                                }
+                                else if (item.Status == "Completed")
+                                {
+                                    <span class="text-success small"><i class="bi bi-check-circle"></i> Ready to use</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

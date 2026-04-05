@@ -1,0 +1,35 @@
+﻿@model Discounts.Application.Common.Dtos.UserDto;
+@{
+    ViewData["Title"] = "Edit User";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card shadow-sm border-0">
+            <div class="card-header bg-dark text-white">Edit User: @Model.UserName</div>
+            <div class="card-body p-4">
+                <form asp-action="EditUser" method="post">
+                    <input type="hidden" name="id" value="@Model.Id" />
+
+                    <div class="mb-3">
+                        <label class="form-label">Email Address</label>
+                        <input name="email" value="@Model.Email" class="form-control" required />
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Primary Role</label>
+                        <select name="role" class="form-select">
+                            <option value="Customer" selected='@(Model.Roles.Contains("Customer"))'>Customer</option>
+                            <option value="Merchant" selected='@(Model.Roles.Contains("Merchant"))'>Merchant</option>
+                        </select>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-primary w-100">Update User</button>
+                        <a asp-action="Users" class="btn btn-light w-100">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,24 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+  </Folder>
+  <Folder Name="/src/">
+    <Project Path="src/Discounts.Worker/Discounts.Worker.csproj" />
+  </Folder>
+  <Folder Name="/src/Core/">
+    <Project Path="src/Discounts.Application/Discounts.Application.csproj" />
+    <Project Path="src/Discounts.Domain/Discounts.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrrastructure/">
+    <Project Path="src/Discounts.Infrastructure/Discounts.Infrastructure.csproj" />
+    <Project Path="src/Discounts.Persistence/Discounts.Persistence.csproj" Id="fd117337-6e13-4454-a5f8-b094e221e61b" />
+  </Folder>
+  <Folder Name="/src/presentation/">
+    <Project Path="src/Discounts.Api/Discounts.Api.csproj" />
+    <Project Path="src/Discounts.Mvc/Discounts.Mvc.csproj" />
+  </Folder>
+  <Folder Name="/Tests/" />
+  <Folder Name="/Tests/UnitTests/">
+    <Project Path="tests/Discounts.Application.Tests/Discounts.Application.Tests.csproj" />
+  </Folder>
+</Solution>
